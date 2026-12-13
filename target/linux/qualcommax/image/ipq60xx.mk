@@ -315,7 +315,6 @@ define Device/zn_m2
 endef
 TARGET_DEVICES += zn_m2
 
-define Device/tplink_eap610-outdoor
 define Device/tplink_eap6xx-common
 	$(call Device/FitImage)
 	$(call Device/UbiFit)
