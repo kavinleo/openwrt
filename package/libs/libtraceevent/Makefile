@@ -1,16 +1,15 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libtraceevent
-PKG_VERSION:=1.8.6
+PKG_VERSION:=1.9.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git/snapshot/
-PKG_HASH:=812547d2f7b248485c183be2799b7041038ee44183000705609754b128c84c6f
+PKG_HASH:=3bc19dd940914260ba591b5276723bf84bb43f82c7c3d4267622bee4d016ea55
 
 PKG_MAINTAINER:=Nick Hainke <vincent@systemli.org>
 
-PKG_FIXUP:=autoreconf
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk

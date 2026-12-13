@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=arm-trusted-firmware-microchipsw
-PKG_RELEASE:=1
+PKG_RELEASE:=5
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL=https://github.com/microchip-ung/arm-trusted-firmware.git
-PKG_SOURCE_DATE:=2024-08-13
-PKG_SOURCE_VERSION:=67fcfcab71f78ac7d4af834c37b29f8c98dd5ff1
-PKG_MIRROR_HASH:=777c68273e84028de77750f3fe8a1219b02f01d43ce35948893ac642d8eb10d7
+PKG_SOURCE_DATE:=2026-08-17
+PKG_SOURCE_VERSION:=dd04e20143b14286237df064338a28637cc4c449
+PKG_MIRROR_HASH:=114e1222fa20e06324aadc905f0d65857597034675d10ecd0d37b06b6a306d11
 
 PKG_MAINTAINER:=Robert Marko <robert.marko@sartura.hr>
 
@@ -28,7 +28,17 @@ define Trusted-Firmware-A/ev23x71a
   DEPENDS:=+u-boot-ev23x71a
 endef
 
-TFA_TARGETS:= ev23x71a
+define Trusted-Firmware-A/tactical-1000
+  NAME:=Novarq Tactical 1000
+  BUILD_SUBTARGET:=lan969x
+  BUILD_DEVICES:=novarq_tactical-1000
+  PLAT:=novarq_tactical_1000_v3
+  DEPENDS:=+u-boot-tactical-1000
+endef
+
+TFA_TARGETS:= \
+	ev23x71a \
+	tactical-1000
 
 MBEDTLS_NAME:=mbedtls
 MBEDTLS_RELEASE:=2.28.10
@@ -52,21 +62,22 @@ define Build/Prepare
 	$(TAR) -C $(PKG_BUILD_DIR) -xf $(DL_DIR)/$(MBEDTLS_SOURCE)
 endef
 
-# We must not pass OPENSSL_DIR as locally built mbedtls is used
-define Build/Compile
-	+unset CC; \
-	$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) \
-		CROSS_COMPILE=$(TARGET_CROSS) \
-		$(if $(DTC),DTC="$(DTC)") \
-		PLAT=$(PLAT) \
-		BUILD_STRING="OpenWrt $(PKG_VERSION_PREFIX)$(PKG_VERSION)-$(PKG_RELEASE) ($(VARIANT))" \
-		$(TFA_MAKE_FLAGS)
-endef
+# Public development keys. Override with a private key directory for devices
+# whose root key hash has been provisioned in OTP.
+TFA_KEY_DIR ?= $(PKG_BUILD_DIR)/keys
 
 TFA_MAKE_FLAGS += \
 	MBEDTLS_DIR=$(PKG_BUILD_DIR)/$(MBEDTLS_NAME) \
 	BL33=$(STAGING_DIR_IMAGE)/$(BUILD_VARIANT)-u-boot.bin \
 	KEY_ALG=ecdsa GENERATE_COT=1 TRUSTED_BOARD_BOOT=1 \
+	CREATE_KEYS=0 \
+	ROT_KEY=$(TFA_KEY_DIR)/rot.pem \
+	TRUSTED_WORLD_KEY=$(TFA_KEY_DIR)/trusted-world.pem \
+	NON_TRUSTED_WORLD_KEY=$(TFA_KEY_DIR)/non-trusted-world.pem \
+	SCP_BL2_KEY=$(TFA_KEY_DIR)/scp-fw.pem \
+	BL31_KEY=$(TFA_KEY_DIR)/soc-fw.pem \
+	BL32_KEY=$(TFA_KEY_DIR)/tos-fw.pem \
+	BL33_KEY=$(TFA_KEY_DIR)/nt-fw.pem \
 	all fip fwu_fip
 
 define Package/trusted-firmware-a/install
