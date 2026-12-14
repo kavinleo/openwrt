@@ -155,6 +155,7 @@
 
 &usb3 {
 	status = "okay";
+    dr_mode = "host";
 };
 
 &cpu_opp_table {
@@ -333,8 +334,4 @@
 
 &edma {
 	status = "okay";
-};
-
-&dwc_0 {
-	dr_mode = "host";
 };
