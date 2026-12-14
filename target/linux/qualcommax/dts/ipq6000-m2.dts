@@ -197,10 +197,10 @@
 	aliases {
 		serial0 = &blsp1_uart3;
 
-		ethernet0 = &dp1;
-		ethernet1 = &dp2;
-		ethernet3 = &dp4;
-		ethernet4 = &dp5;
+		ethernet0 = &swport1;
+		ethernet1 = &swport2;
+		ethernet3 = &swport4;
+		ethernet4 = &swport5;
 	};
 
 	chosen {
@@ -281,7 +281,7 @@
 			};
 		};
 
-		port@1 {
+		swport1:port@1 {
 			reg = <1>;
 			label = "lan1";
 			phy-handle = <&qca8075_0>;
@@ -289,7 +289,7 @@
 			pcs-handle = <&uniphy0 0>;
 		};
 
-		port@2 {
+		swport2:port@2 {
 			reg = <2>;
 			label = "lan2";
 			phy-handle = <&qca8075_1>;
@@ -297,7 +297,7 @@
 			pcs-handle = <&uniphy0 1>;
 		};
 
-		port@4 {
+		swport4:port@4 {
 			reg = <4>;
 			label = "lan3";
 			phy-handle = <&qca8075_3>;
@@ -305,7 +305,7 @@
 			pcs-handle = <&uniphy0 3>;
 		};
 
-		port@5 {
+		swport5:port@5 {
 			reg = <5>;
 			label = "wan";
 			phy-handle = <&qca8075_4>;
