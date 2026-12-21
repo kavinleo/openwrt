@@ -236,6 +236,8 @@ platform_do_upgrade() {
 		;;
 	glinet,gl-ax1800|\
 	glinet,gl-axt1800|\
+	netgear,wax214|\
+	zn,m2|\
 	netgear,rbr350|\
 	netgear,rbs350|\
 	netgear,wax214)

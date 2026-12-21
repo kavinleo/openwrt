@@ -36,6 +36,10 @@ ipq60xx_setup_interfaces()
 	yuncore,fap650)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
 		;;
+	netgear,wax214)
+		ucidef_set_interfaces_lan_wan "lan"
+		;;
+	zn,m2|\
 	jdcloud,re-cs-07|\
 	jdcloud,re-ss-01|\
 	netgear,rbr350|\
