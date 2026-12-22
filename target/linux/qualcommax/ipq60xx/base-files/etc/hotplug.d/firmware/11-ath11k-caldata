@@ -70,14 +70,11 @@ case "$FIRMWARE" in
 		ath11k_patch_mac $(macaddr_add $label_mac 2) 0
 		ath11k_set_macflag
 		;;
-	netgear,wax214)
+	netgear,wax2140|\
+	zn,m2)
 		caldata_extract "0:art" 0x1000 0x10000
 		;;
-	zn,m2)
-		label_mac=$(mtd_get_mac_binary 0:art 0x6)
-		[ "$PHYNBR" = "0" ] && macaddr_add $label_mac 1 > /sys${DEVPATH}/macaddress
-		[ "$PHYNBR" = "1" ] && macaddr_add $label_mac 2 > /sys${DEVPATH}/macaddress
-		;;		
+	
 	netgear,wax610|\
 	netgear,wax610y)
 		caldata_extract "0:art" 0x1000 0x10000
